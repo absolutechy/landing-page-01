@@ -523,8 +523,7 @@
       .hero {
         position: relative;
         overflow: hidden;
-        /* min-height: 850px; */
-        height: 85vh;
+        min-height: 650px;
         display: flex;
         align-items: center;
         color: var(--white);
@@ -559,7 +558,7 @@
         z-index: 1;
         width: 100%;
         padding-top: 78px;
-        padding-bottom: 58px;
+        padding-bottom: 120px;
       }
       .hero h1 {
         margin: 19px 0 0;
@@ -581,24 +580,6 @@
         flex-wrap: wrap;
         gap: 14px;
         margin-top: 54px;
-      }
-      .hero-stats {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 24px 100px;
-        margin-top: 50px;
-      }
-      .hero-stats dt {
-        font-family: var(--display);
-        font-size: 44px;
-        font-weight: 600;
-        line-height: 1.1;
-        color: var(--white);
-      }
-      .hero-stats dd {
-        margin: 6px 0 0;
-        font-size: 14px;
-        color: var(--white);
       }
       .hero-dots {
         position: absolute;
@@ -888,9 +869,7 @@
       }
       .video-thumb > img {
         width: 100%;
-        height: 530px;
-        max-width: none;
-        margin-top: -102px;
+        height: 100%;
         object-fit: cover;
       }
       .video-play {
@@ -1476,12 +1455,6 @@
           font-size: 40px;
           line-height: 50px;
         }
-        .hero-stats {
-          gap: 20px 40px;
-        }
-        .hero-stats dt {
-          font-size: 34px;
-        }
         .videos h2 {
           font-size: 32px;
         }
@@ -1698,42 +1671,15 @@
               height="197"
             />
           </a>
+          <nav class="mainnav" id="navList" aria-label="Primary">
+            <a href="#top" aria-current="page">Home</a>
+            <a href="#about">About</a>
+            <a href="#newsletter">Mailing list</a>
+            <a href="#holdings">Holdings</a>
+            <a href="#insights">News</a>
+            <a href="#videos">Videos</a>
+          </nav>
           <div class="utility">
-            <a class="utility-mail" href="mailto:info@robbcorp.com">
-              <svg class="ic ic-envelope" aria-hidden="true">
-                <use href="#ic-envelope" />
-              </svg>
-              info@robbcorp.com
-            </a>
-            <span class="utility-sep" aria-hidden="true"></span>
-            <details>
-              <summary>
-                Support
-                <svg class="ic ic-chevron" aria-hidden="true">
-                  <use href="#ic-chevron" />
-                </svg>
-              </summary>
-              <div class="utility-menu">
-                <a href="#contact">Contact support</a>
-                <a href="#contact">Investor enquiries</a>
-                <a href="#insights">Press &amp; media</a>
-              </div>
-            </details>
-            <span class="utility-sep" aria-hidden="true"></span>
-            <details>
-              <summary>
-                ENG
-                <svg class="ic ic-chevron" aria-hidden="true">
-                  <use href="#ic-chevron" />
-                </svg>
-              </summary>
-              <div class="utility-menu">
-                <a href="#top">English</a>
-                <a href="#top">Español</a>
-                <a href="#top">Français</a>
-              </div>
-            </details>
-            <span class="utility-sep" aria-hidden="true"></span>
             <a class="btn btn-navy" href="#contact">CONTACT US</a>
           </div>
           <button
@@ -1747,16 +1693,6 @@
             <span class="visually-hidden">Menu</span>
           </button>
         </div>
-        <div class="topnav-lower">
-          <nav class="mainnav" id="navList" aria-label="Primary">
-            <a href="#top" aria-current="page">Home</a>
-            <a href="#about">About</a>
-            <a href="#newsletter">Mailing list</a>
-            <a href="#holdings">Holdings</a>
-            <a href="#insights">News</a>
-            <a href="#videos">Videos</a>
-          </nav>
-        </div>
       </div>
     </header>
 
@@ -1766,6 +1702,8 @@
           <img
             src="assets/hero/hero-01.jpg"
             alt=""
+            width="1920"
+            height="720"
             fetchpriority="high"
             class="is-active"
           />
@@ -1773,168 +1711,168 @@
             src="assets/hero/hero-02.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-03.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-04.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-05.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-06.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-07.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-08.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-09.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-10.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-11.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-12.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-13.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-14.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-15.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-16.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-17.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-18.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-19.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-20.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-21.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-22.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-23.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-24.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
           <img
             src="assets/hero/hero-25.jpg"
             alt=""
             width="1920"
-            height="460"
+            height="720"
             loading="lazy"
           />
         </div>
@@ -1950,20 +1888,6 @@
             <a class="btn btn-navy" href="#holdings">EXPLORE HOLDINGS</a>
             <a class="btn btn-white" href="#investors">INVESTOR RELATIONS</a>
           </div>
-          <dl class="hero-stats">
-            <div>
-              <dt>$14.3B</dt>
-              <dd>ASSETS UNDER MANAGEMENT</dd>
-            </div>
-            <div>
-              <dt>240+</dt>
-              <dd>PORTFOLIO COMPANIES</dd>
-            </div>
-            <div>
-              <dt>24</dt>
-              <dd>GLOBAL JURISDICTIONS</dd>
-            </div>
-          </dl>
         </div>
         <!-- six markers window over the full slide count, keeping the
              indicator the size the design specifies however many slides load -->
@@ -2270,14 +2194,14 @@
               </span>
             </a>
           </div>
-          <div class="video-track" data-carousel="videos">
+          <div class="video-track" data-carousel="videos" data-carousel-pages>
             <article class="video-card">
               <div class="video-thumb">
                 <img
-                  src="assets/video-thumb.jpg"
+                  src="assets/videos/video-01.jpg"
                   alt=""
-                  width="665"
-                  height="1000"
+                  width="640"
+                  height="360"
                   loading="lazy"
                 />
                 <button
@@ -2311,10 +2235,10 @@
             <article class="video-card">
               <div class="video-thumb">
                 <img
-                  src="assets/video-thumb.jpg"
+                  src="assets/videos/video-02.jpg"
                   alt=""
-                  width="665"
-                  height="1000"
+                  width="640"
+                  height="360"
                   loading="lazy"
                 />
                 <button
@@ -2348,10 +2272,121 @@
             <article class="video-card">
               <div class="video-thumb">
                 <img
-                  src="assets/video-thumb.jpg"
+                  src="assets/videos/video-03.jpg"
                   alt=""
-                  width="665"
-                  height="1000"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+                <button
+                  class="video-play"
+                  type="button"
+                  aria-label="Play video"
+                >
+                  <svg class="ic ic-play" aria-hidden="true">
+                    <use href="#ic-play" />
+                  </svg>
+                </button>
+              </div>
+              <h3>Video Title Show Here</h3>
+              <p>
+                Automated deep-sea port management and AI-driven supply chain
+                routing across four continents.
+              </p>
+              <p class="video-meta">
+                January 9, 2026 &nbsp; • &nbsp; 9 min read
+              </p>
+              <div class="video-logo">
+                <img
+                  src="assets/logo-dark.png"
+                  alt="Robb Corporation"
+                  width="500"
+                  height="197"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-thumb">
+                <img
+                  src="assets/videos/video-04.jpg"
+                  alt=""
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+                <button
+                  class="video-play"
+                  type="button"
+                  aria-label="Play video"
+                >
+                  <svg class="ic ic-play" aria-hidden="true">
+                    <use href="#ic-play" />
+                  </svg>
+                </button>
+              </div>
+              <h3>Video Title Show Here</h3>
+              <p>
+                Automated deep-sea port management and AI-driven supply chain
+                routing across four continents.
+              </p>
+              <p class="video-meta">
+                January 9, 2026 &nbsp; • &nbsp; 9 min read
+              </p>
+              <div class="video-logo">
+                <img
+                  src="assets/logo-dark.png"
+                  alt="Robb Corporation"
+                  width="500"
+                  height="197"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-thumb">
+                <img
+                  src="assets/videos/video-05.jpg"
+                  alt=""
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+                <button
+                  class="video-play"
+                  type="button"
+                  aria-label="Play video"
+                >
+                  <svg class="ic ic-play" aria-hidden="true">
+                    <use href="#ic-play" />
+                  </svg>
+                </button>
+              </div>
+              <h3>Video Title Show Here</h3>
+              <p>
+                Automated deep-sea port management and AI-driven supply chain
+                routing across four continents.
+              </p>
+              <p class="video-meta">
+                January 9, 2026 &nbsp; • &nbsp; 9 min read
+              </p>
+              <div class="video-logo">
+                <img
+                  src="assets/logo-dark.png"
+                  alt="Robb Corporation"
+                  width="500"
+                  height="197"
+                  loading="lazy"
+                />
+              </div>
+            </article>
+            <article class="video-card">
+              <div class="video-thumb">
+                <img
+                  src="assets/videos/video-06.jpg"
+                  alt=""
+                  width="640"
+                  height="360"
                   loading="lazy"
                 />
                 <button
@@ -2394,17 +2429,8 @@
                 <use href="#ic-angle-white" />
               </svg>
             </button>
-            <div class="dots" data-dots="videos" aria-label="Video pages">
-              <button
-                type="button"
-                aria-label="Page 1"
-                aria-current="true"
-              ></button>
-              <button type="button" aria-label="Page 2"></button>
-              <button type="button" aria-label="Page 3"></button>
-              <button type="button" aria-label="Page 4"></button>
-              <button type="button" aria-label="Page 5"></button>
-            </div>
+            <!-- one dot per page, built to match however many videos ship -->
+            <div class="dots" data-dots="videos" aria-label="Video pages"></div>
             <button
               class="cbtn"
               type="button"
