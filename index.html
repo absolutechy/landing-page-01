@@ -132,6 +132,11 @@
         margin: 0 auto;
         padding: 0 24px;
       }
+      .header-wrap {
+        max-width: 1296px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
       .eyebrow {
         font-size: 14px;
         font-weight: 500;
@@ -355,9 +360,38 @@
       /* ============================================================== */
       /* top nav                                                        */
       /* ============================================================== */
+      /* Sticky + scroll-aware: stays in normal flow (so nothing below it
+         needs a compensating top-padding hack) but pins to the viewport
+         once the page scrolls past it. JS toggles two independent classes:
+         .header-hidden slides it off-screen on scroll-down and .header-
+         scrolled swaps in the elevated glass look once we're off the very
+         top. Both animate via transform/opacity/background only — no
+         width/height/position changes — so this never triggers layout,
+         just compositing, which is what keeps it smooth at 60fps. */
       .topnav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
         background: var(--white);
         border-bottom: 0.5px solid var(--line);
+        box-shadow: 0 1px 0 transparent;
+        transform: translateY(0);
+        transition:
+          transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+          background-color 0.3s ease,
+          box-shadow 0.3s ease,
+          border-color 0.3s ease;
+        will-change: transform;
+      }
+      .topnav.header-hidden {
+        transform: translateY(-100%);
+      }
+      .topnav.header-scrolled {
+        background: rgba(255, 255, 255, 0.82);
+        backdrop-filter: blur(14px) saturate(160%);
+        -webkit-backdrop-filter: blur(14px) saturate(160%);
+        border-bottom-color: transparent;
+        box-shadow: 0 8px 30px rgba(9, 18, 42, 0.08);
       }
       .topnav-upper {
         display: flex;
@@ -376,62 +410,6 @@
         align-items: center;
         gap: 14px;
         font-size: 12px;
-      }
-      .utility-mail {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        color: var(--ink);
-      }
-      .utility-sep {
-        width: 1px;
-        height: 10px;
-        background: var(--n06);
-      }
-      .utility details {
-        position: relative;
-      }
-      .utility summary {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        color: var(--nav-ink);
-        list-style: none;
-        cursor: pointer;
-      }
-      .utility summary::-webkit-details-marker {
-        display: none;
-      }
-      .utility details[open] .ic-chevron {
-        transform: rotate(-90deg);
-      }
-      .utility-menu {
-        position: absolute;
-        top: calc(100% + 10px);
-        right: 0;
-        z-index: 30;
-        min-width: 172px;
-        padding: 8px 0;
-        background: var(--white);
-        border: 0.5px solid var(--line);
-        border-radius: 6px;
-        box-shadow: 0 12px 28px rgba(9, 18, 42, 0.14);
-      }
-      .utility-menu a {
-        display: block;
-        padding: 8px 16px;
-        white-space: nowrap;
-      }
-      .utility-menu a:hover {
-        background: var(--n01);
-      }
-      .topnav-lower {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        height: 63px;
-        border-top: 0.5px solid var(--line);
       }
       .mainnav {
         display: flex;
@@ -482,6 +460,7 @@
       }
       .navtoggle {
         display: none;
+        position: relative;
         width: 44px;
         height: 44px;
         margin-left: auto;
@@ -499,7 +478,10 @@
         height: 1.5px;
         margin: 0 auto;
         background: var(--nav-ink);
-        transition: transform 0.2s ease;
+        transition:
+          transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          top 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.2s ease;
       }
       .navtoggle span::before,
       .navtoggle span::after {
@@ -511,6 +493,20 @@
       }
       .navtoggle span::after {
         top: 4.5px;
+      }
+      /* hamburger -> close morph, driven by the same aria-expanded the
+         button already carries for assistive tech, so there's one source
+         of truth for open/closed rather than a parallel CSS-only class */
+      .navtoggle[aria-expanded="true"] span {
+        background: transparent;
+      }
+      .navtoggle[aria-expanded="true"] span::before {
+        top: 0;
+        transform: rotate(45deg);
+      }
+      .navtoggle[aria-expanded="true"] span::after {
+        top: 0;
+        transform: rotate(-45deg);
       }
 
       /* ============================================================== */
@@ -874,16 +870,18 @@
       /* Full-bleed carousel: the track lives outside .wrap (see markup) so
          it isn't clipped to the content column. --content-w reproduces
          .wrap's own content width (min(viewport - gutters, 1296px content))
-         so the left inset stays lined up with the rest of the page;
-         padding-right is 0 so scrolling can carry the last card all the way
-         to the viewport's true right edge. Card width is a FIXED length
-         (not a fraction of the viewport) so cards never shrink or squeeze
-         as the window narrows — fewer of them are simply visible at once,
-         and the rest is reached by scrolling. --peek-px is exactly half a
-         card, and the mask fades that span so the next card reads as
-         peeking rather than sliced off; JS toggles .at-end, based on real
-         intersection of the last card (not scroll math), once it's fully
-         visible, dropping the fade so it lands fully opaque. */
+         so the left inset stays lined up with the rest of the page; a small
+         padding-right (not 0) keeps the last card from landing perfectly
+         flush against the screen — a little breathing room instead of
+         touching the edge exactly. Card width is a FIXED length (not a
+         fraction of the viewport) so cards never shrink or squeeze as the
+         window narrows — fewer of them are simply visible at once, and the
+         rest is reached by scrolling. --peek-px is exactly half a card; the
+         mask fades that span on whichever edge currently has more content
+         hiding behind it. JS toggles .at-start / .at-end from the REAL
+         intersection of the first/last card (not scroll math): at-start
+         means nothing is scrolled past on the left, so that fade drops;
+         at-end means the last card is fully visible, so that fade drops. */
       .video-track {
         display: grid;
         grid-auto-flow: column;
@@ -894,7 +892,7 @@
         gap: var(--gap);
         margin-top: 27px;
         padding-left: calc((var(--vw, 100vw) - var(--content-w)) / 2);
-        padding-right: 0;
+        padding-right: var(--gap);
         overflow-x: auto;
         scroll-snap-type: x proximity;
         /* without this, scroll-snap-align:start on the cards "corrects" the
@@ -905,16 +903,36 @@
         --peek-px: calc(var(--card-w) / 2);
         -webkit-mask-image: linear-gradient(
           to right,
+          transparent,
+          black var(--peek-px),
           black calc(100% - var(--peek-px)),
-          transparent 100%
+          transparent
+        );
+        mask-image: linear-gradient(
+          to right,
+          transparent,
+          black var(--peek-px),
+          black calc(100% - var(--peek-px)),
+          transparent
+        );
+      }
+      .video-track.at-start {
+        -webkit-mask-image: linear-gradient(
+          to right,
+          black calc(100% - var(--peek-px)),
+          transparent
         );
         mask-image: linear-gradient(
           to right,
           black calc(100% - var(--peek-px)),
-          transparent 100%
+          transparent
         );
       }
       .video-track.at-end {
+        -webkit-mask-image: linear-gradient(to right, transparent, black var(--peek-px));
+        mask-image: linear-gradient(to right, transparent, black var(--peek-px));
+      }
+      .video-track.at-start.at-end {
         -webkit-mask-image: none;
         mask-image: none;
       }
@@ -1455,9 +1473,13 @@
         }
       }
       @media (max-width: 900px) {
+        .header-wrap {
+          padding: 0;
+        }
         .topnav-upper {
+          position: relative;
           height: auto;
-          padding: 16px 0;
+          padding: 16px 24px;
         }
         .utility {
           display: none;
@@ -1465,26 +1487,63 @@
         .navtoggle {
           display: block;
         }
-        .topnav-lower {
-          height: auto;
-          padding: 0;
-          border-top: 0;
-        }
+        /* A dropdown PANEL, not a squeezed-in flex sibling of the logo and
+           toggle button — that's what caused links to clip/wrap before,
+           since a row-direction flex container won't let a child drop to
+           its own full-width line just because you flip its own
+           flex-direction. Taking it out of flow with position:absolute
+           sidesteps that entirely, and gives it its own stacking context to
+           float over the page content below. max-height (not display) is
+           what's transitioned, so open/close animates smoothly instead of
+           snapping; grid/flex "auto" sizes can't be transitioned, but two
+           concrete lengths (0 and this content-driven cap) can. */
         .mainnav {
-          display: none;
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
           flex-direction: column;
-          align-items: flex-start;
+          align-items: stretch;
           gap: 0;
-          width: 100%;
-          padding: 8px 0 16px;
-          border-top: 0.5px solid var(--line);
+          margin: 0;
+          /* padding stays IDENTICAL between states, so it's never part of
+             what's animating — only max-height/opacity/transform change */
+          padding: 8px 24px 20px;
+          background: var(--white);
+          border-bottom: 0.5px solid var(--line);
+          box-shadow: 0 20px 40px rgba(9, 18, 42, 0.14);
+          max-height: 0;
+          overflow: hidden;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-6px);
+          transition:
+            max-height 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.22s ease,
+            transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0s linear 0.32s;
         }
         .mainnav.is-open {
-          display: flex;
+          max-height: min(560px, calc(100vh - 76px));
+          opacity: 1;
+          visibility: visible;
+          transform: translateY(0);
+          transition:
+            max-height 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+            opacity 0.26s ease 0.03s,
+            transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+            visibility 0s linear;
         }
         .mainnav a {
           width: 100%;
-          padding: 12px 0;
+          min-height: 48px;
+          padding: 13px 0;
+          display: flex;
+          align-items: center;
+          border-bottom: 0.5px solid var(--line);
+        }
+        .mainnav a:last-child {
+          border-bottom: 0;
         }
         .mainnav a[aria-current="page"]::after {
           display: none;
@@ -1534,11 +1593,17 @@
         .videos h2 {
           font-size: 32px;
         }
+        .newsletter {
+          /* padding: 60px 0; */
+        }
         .newsletter h2,
         .holdings h2,
         .footer-top h2 {
           font-size: 26px;
           line-height: 36px;
+        }
+        .about {
+          padding-bottom: 0;
         }
         .about-facts,
         .field-row {
@@ -1547,6 +1612,9 @@
         .about-facts {
           gap: 22px 0;
         }
+        .holdings {
+          padding: 60px 0;
+        }
         .holding {
           width: 240px;
           height: 130px;
@@ -1554,6 +1622,12 @@
         .holding img {
           max-width: 160px;
           max-height: 90px;
+        }
+        .contact {
+          padding: 100px 0;
+        }
+        .insights {
+          padding: 0 0 100px;
         }
         .enquiry {
           padding: 20px;
@@ -1661,7 +1735,7 @@
     </svg>
 
     <header class="topnav">
-      <div class="wrap">
+      <div class="header-wrap">
         <div class="topnav-upper">
           <a class="brand" href="#top" aria-label="Robb Corporation — home">
             <img
@@ -1671,6 +1745,21 @@
               height="197"
             />
           </a>
+          <!-- comes before .mainnav in source (not just visually) so Tab
+               from the toggle lands on the first link, not past it into
+               the page — display:none removes it from tab order on
+               desktop, and .mainnav is position:absolute on mobile, so
+               this reorder has no visual effect on either breakpoint -->
+          <button
+            class="navtoggle"
+            id="menuToggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navList"
+          >
+            <span></span>
+            <span class="visually-hidden">Menu</span>
+          </button>
           <nav class="mainnav" id="navList" aria-label="Primary">
             <a href="#top" aria-current="page">Home</a>
             <a href="#about">About</a>
@@ -1682,16 +1771,6 @@
           <div class="utility">
             <a class="btn btn-navy" href="#contact">CONTACT US</a>
           </div>
-          <button
-            class="navtoggle"
-            id="menuToggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="navList"
-          >
-            <span></span>
-            <span class="visually-hidden">Menu</span>
-          </button>
         </div>
       </div>
     </header>
@@ -2805,29 +2884,87 @@
         syncViewportWidth();
         window.addEventListener("resize", syncViewportWidth);
 
+        var header = document.querySelector(".topnav");
         var menuToggle = document.getElementById("menuToggle");
         var navList = document.getElementById("navList");
+        function menuIsOpen() {
+          return navList.classList.contains("is-open");
+        }
         function setMenuOpen(open) {
+          if (open === menuIsOpen()) return;
           navList.classList.toggle("is-open", open);
           menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+          // lock the page behind the dropdown — it's an absolutely
+          // positioned panel floating over the content, not something that
+          // pushes it down, so without this the page keeps scrolling
+          // underneath an open menu
+          document.body.style.overflow = open ? "hidden" : "";
+          if (open) {
+            // the header's own hide-on-scroll must not fight an open menu
+            header.classList.remove("header-hidden");
+          } else {
+            menuToggle.focus();
+          }
         }
         menuToggle.addEventListener("click", function () {
-          setMenuOpen(!navList.classList.contains("is-open"));
+          setMenuOpen(!menuIsOpen());
         });
         navList.querySelectorAll("a").forEach(function (a) {
           a.addEventListener("click", function () {
             setMenuOpen(false);
           });
         });
-
-        // close the utility dropdowns on outside click
-        document.addEventListener("click", function (e) {
-          document.querySelectorAll(".utility details[open]").forEach(function (d) {
-            if (!d.contains(e.target)) {
-              d.removeAttribute("open");
-            }
-          });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && menuIsOpen()) {
+            setMenuOpen(false);
+          }
         });
+        document.addEventListener("click", function (e) {
+          if (menuIsOpen() && !header.contains(e.target)) {
+            setMenuOpen(false);
+          }
+        });
+
+        // Sticky header, scroll-aware: hides on the way down (to give
+        // content more room), reveals the instant you scroll back up, and
+        // never hides near the very top or while the mobile menu is open.
+        // rAF-throttled and transform/class-only, so it never touches
+        // layout — compositor-only work is what keeps this at 60fps.
+        (function () {
+          var lastY = window.scrollY;
+          var ticking = false;
+          var REVEAL_ZONE = 96; // stay put until scrolled past the header's own height
+          var THRESHOLD = 6; // ignore sub-pixel/trackpad jitter so direction changes don't flicker
+
+          function onScroll() {
+            var y = Math.max(0, window.scrollY);
+            header.classList.toggle("header-scrolled", y > 4);
+
+            if (!menuIsOpen()) {
+              var delta = y - lastY;
+              if (y <= REVEAL_ZONE) {
+                header.classList.remove("header-hidden");
+              } else if (delta > THRESHOLD) {
+                header.classList.add("header-hidden");
+              } else if (delta < -THRESHOLD) {
+                header.classList.remove("header-hidden");
+              }
+            }
+            lastY = y;
+            ticking = false;
+          }
+          window.addEventListener(
+            "scroll",
+            function () {
+              if (!ticking) {
+                requestAnimationFrame(onScroll);
+                ticking = true;
+              }
+            },
+            { passive: true },
+          );
+          onScroll();
+        })();
 
         // scroll-snap carousels: arrows advance one card (or a full page
         // when the track opts in), dots mirror the position
@@ -2938,25 +3075,28 @@
           buildDots();
           paint();
 
-          // .at-end drops the edge fade so the final card can land fully
-          // opaque, flush with the viewport, instead of permanently reading
-          // as "more to come". This must reflect whether the card is
-          // ACTUALLY, entirely on screen — scroll-position math can't tell
-          // a fully-revealed last card from one still half cut off by the
+          // .at-start / .at-end drop the edge fade on whichever side has
+          // nothing left to reveal, so a fully-scrolled-to card can land
+          // flush and fully opaque instead of permanently reading as "more
+          // this way". This must reflect whether the card is ACTUALLY,
+          // entirely on screen — scroll-position math can't tell a
+          // fully-revealed edge card from one still half cut off by the
           // fade, so watch its real intersection with the track instead.
-          var lastCard = track.lastElementChild;
-          if (lastCard && "IntersectionObserver" in window) {
+          function watchEdge(card, className) {
+            if (!card || !("IntersectionObserver" in window)) return;
             new IntersectionObserver(
               function (entries) {
                 var entry = entries[entries.length - 1];
                 track.classList.toggle(
-                  "at-end",
+                  className,
                   entry.isIntersecting && entry.intersectionRatio >= 0.99,
                 );
               },
               { root: track, threshold: [0, 0.99, 1] },
-            ).observe(lastCard);
+            ).observe(card);
           }
+          watchEdge(track.firstElementChild, "at-start");
+          watchEdge(track.lastElementChild, "at-end");
         });
 
         // hero slider: cross-fades the full slide set on a timer. The
